@@ -1,4 +1,24 @@
 # Income Classification Explorer
+
+**Recruiter overview:** Python · scikit-learn · XGBoost · SHAP · reproducible evaluation
+
+[Held-out results](docs/evaluation-2026-10-28.json) · [Dataset attribution](DATASET_ATTRIBUTION.md)
+
+## Architecture at a glance
+
+| Held-out ROC-AUC | Held-out accuracy | Test rows |
+| --- | --- | --- |
+| 0.9207 | 85.29% | 9,758 |
+
+```mermaid
+flowchart LR
+ A[UCI Adult data] --> B[Stratified split]
+ B --> C[Training-only CV]
+ C --> D[Selected model]
+ D --> E[Held-out evaluation]
+ D --> F[SHAP explanations]
+```
+
 Educational portfolio project by Jalla Jagannadharao.
 
 Predicts census income category (>50K or <=50K), not a numerical salary. The current training script compares Logistic Regression and XGBoost using training-only cross-validation, with preprocessing and SMOTE inside each pipeline. A stratified 20% test set is evaluated only after model selection.
